@@ -30,6 +30,10 @@ android {
         jvmTarget = "17"
     }
 
+    packaging {
+        // Bouncy Castle (protocol-apple) and another dependency both ship this OSGi metadata.
+        resources.excludes += "META-INF/versions/9/OSGI-INF/MANIFEST.MF"
+    }
     buildFeatures {
         compose = true
     }
