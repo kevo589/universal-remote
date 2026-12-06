@@ -11,17 +11,17 @@ build order.
 
 ## Status
 
-🚧 **M2 — Samsung confirmed working, Fire TV just landed.** Devices persist across app
-restarts (Room + Keystore-encrypted credentials). Apple TV and Chromecast still show the
+🚧 **Samsung and Roku confirmed working, Apple TV just landed.** Devices persist across app
+restarts (Room + Keystore-encrypted credentials). Chromecast still shows the
 "not implemented yet" banner with no-op buttons.
 
 | Device | Status |
 |---|---|
 | Samsung Tizen TV | ✅ confirmed working on real hardware (2 TVs) |
-| Roku TV (e.g. Hisense) | ✅ implemented — needs real-device testing feedback |
+| Roku TV (e.g. Hisense) | ✅ confirmed working on real hardware (Hisense) |
 | Amazon Fire TV | ✅ implemented — untested (no Fire TV on hand any more) |
 | Chromecast with Google TV | ⏳ not started |
-| Apple TV | ⏳ not started |
+| Apple TV | 🧪 implemented — needs real-device testing feedback |
 
 ## Getting a build to test
 
@@ -55,7 +55,7 @@ core/                Protocol-agnostic contract (RemoteClient, commands, connect
 protocol-samsung/    Samsung Tizen TV — WebSocket JSON API     ✅ implemented
 protocol-firetv/     Fire TV — ADB protocol                    ✅ implemented
 protocol-roku/       Roku TV — External Control Protocol (HTTP) ✅ implemented
-protocol-apple/      Apple TV — Companion protocol             (not yet implemented)
+protocol-apple/      Apple TV — Companion protocol             ✅ implemented (port of pyatv)
 protocol-androidtv/  Chromecast w/ Google TV — Android TV Remote Protocol v2 (not yet implemented)
 ```
 
@@ -67,9 +67,9 @@ device at once) only ever depend on that interface.
 
 1. ~~Scaffold + CI~~ ✅
 2. ~~Samsung~~ ✅ (lowest risk — validates the whole architecture end-to-end cheaply)
-3. ~~Fire TV~~ ✅
+3. ~~Fire TV~~ ✅, ~~Roku~~ ✅
 4. Chromecast with Google TV / Android TV Remote v2
-5. Apple TV (highest risk — no existing Kotlin/Java implementation of Apple's proprietary
+5. Apple TV 🧪 implemented, awaiting device test (highest risk — no existing Kotlin/Java implementation of Apple's proprietary
    Companion protocol exists anywhere; this is a from-scratch port of the crypto/pairing
    logic the Python `pyatv` project reverse-engineered)
 6. Sync mode wiring + reconnect/error-state polish
@@ -86,6 +86,16 @@ probably won't work if it's fully asleep/off-network (Samsung's API can only rel
 TVs *off* without Wake-on-LAN, which isn't implemented yet), and the play/pause button sends
 a single "pause" keycode since Samsung remotes have separate physical Play/Pause buttons
 rather than one toggle.
+
+## Testing the Apple TV protocol
+
+Add the Apple TV with its IP (Settings → Network on the Apple TV). The app finds its remote
+port over mDNS (falling back to 49153), then the Apple TV shows a **4-digit PIN** — type it
+into the app. After that, reconnects are silent. Back maps to Apple's Menu/back button; there
+is no mute or options button on an Apple TV, so those report an error. Power alternates
+sleep/wake based on what the app last sent, so it can get out of step if you also use the
+Siri remote. If pairing breaks (e.g. you removed the phone under Settings → Remotes and
+Devices on the Apple TV), remove and re-add it in the app.
 
 ## Testing the Roku protocol
 

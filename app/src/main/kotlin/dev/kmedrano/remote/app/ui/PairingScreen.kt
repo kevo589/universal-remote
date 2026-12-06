@@ -18,6 +18,16 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import dev.kmedrano.remote.core.ConnectionState
 import kotlinx.coroutines.delay
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.text.input.KeyboardType
+import dev.kmedrano.remote.core.PairingInput
+import dev.kmedrano.remote.core.PairingInputKind
+import kotlinx.coroutines.launch
 
 /**
  * Drives pairing for the device at [deviceId]. Waits for [HomeViewModel.clientFlow] to resolve
@@ -80,7 +90,21 @@ fun PairingScreen(
                     is ConnectionState.Connected -> {
                         Text("Connected!", style = MaterialTheme.typography.titleMedium)
                     }
-                    is ConnectionState.AwaitingPairingConfirmation -> {
+                    is ConnectionState.AwaitingPairingConfirmation -> if (state.kind != PairingInputKind.ON_TV_APPROVAL) {
+                        var code by remember { mutableStateOf("") }
+                        val scope = rememberCoroutineScope()
+                        Text("Enter the code on ${currentClient.device.displayName}", style = MaterialTheme.typography.titleMedium)
+                        OutlinedTextField(
+                            value = code,
+                            onValueChange = { code = it.filter(Char::isLetterOrDigit) },
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                            singleLine = true,
+                        )
+                        Button(
+                            onClick = { scope.launch { viewModel.submitPairingInput(currentClient, PairingInput.Code(code)) } },
+                            enabled = code.isNotBlank(),
+                        ) { Text("Pair") }
+                    } else {
                         CircularProgressIndicator()
                         Text("Check ${currentClient.device.displayName}", style = MaterialTheme.typography.titleMedium)
                         Text("Approve the connection request on the TV screen.", textAlign = TextAlign.Center)

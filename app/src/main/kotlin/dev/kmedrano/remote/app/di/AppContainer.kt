@@ -7,6 +7,7 @@ import dev.kmedrano.remote.core.RemoteClientFactory
 import dev.kmedrano.remote.core.SyncModeController
 import dev.kmedrano.remote.core.TvDevice
 import dev.kmedrano.remote.core.data.DeviceRepository
+import dev.kmedrano.remote.protocol.apple.appleTvRemoteClientFactory
 import dev.kmedrano.remote.protocol.firetv.FireTvRemoteClientFactory
 import dev.kmedrano.remote.protocol.roku.RokuRemoteClientFactory
 import dev.kmedrano.remote.protocol.samsung.SamsungTvRemoteClientFactory
@@ -37,6 +38,7 @@ class AppContainer(context: Context) {
         ProtocolType.SAMSUNG_TIZEN to SamsungTvRemoteClientFactory,
         ProtocolType.FIRE_TV_ADB to FireTvRemoteClientFactory,
         ProtocolType.ROKU_ECP to RokuRemoteClientFactory,
+        ProtocolType.APPLE_TV to appleTvRemoteClientFactory(context),
     )
 
     private val _devices = MutableStateFlow<List<TvDevice>>(emptyList())

@@ -40,6 +40,7 @@ dependencies {
     implementation(project(":protocol-samsung"))
     implementation(project(":protocol-firetv"))
     implementation(project(":protocol-roku"))
+    implementation(project(":protocol-apple"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
@@ -57,4 +58,9 @@ dependencies {
     implementation(libs.androidx.material3)
     implementation(libs.androidx.material.icons.extended)
     debugImplementation(libs.androidx.ui.tooling)
+}
+
+// The Apple TV protocol's unit tests gate the debug APK, so CI's assembleDebug runs them.
+tasks.matching { it.name == "assembleDebug" }.configureEach {
+    dependsOn(":protocol-apple:testDebugUnitTest")
 }
