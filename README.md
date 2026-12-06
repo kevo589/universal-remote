@@ -1,7 +1,7 @@
 # Universal Remote
 
-A single Android app to control an Apple TV, a Samsung (Tizen) Smart TV, an Amazon Fire TV,
-and a Chromecast with Google TV — all from one screen, connected at the same time.
+A single Android app to control an Apple TV, a Samsung (Tizen) Smart TV, a Roku TV, an Amazon
+Fire TV, and a Chromecast with Google TV — all from one screen, connected at the same time.
 
 None of these platforms publish a public third-party remote-control API. This app talks to
 each one using the same reverse-engineered-but-stable local-network protocol that existing
@@ -18,7 +18,8 @@ restarts (Room + Keystore-encrypted credentials). Apple TV and Chromecast still 
 | Device | Status |
 |---|---|
 | Samsung Tizen TV | ✅ confirmed working on real hardware (2 TVs) |
-| Amazon Fire TV | ✅ implemented — needs real-device testing feedback |
+| Roku TV (e.g. Hisense) | ✅ implemented — needs real-device testing feedback |
+| Amazon Fire TV | ✅ implemented — untested (no Fire TV on hand any more) |
 | Chromecast with Google TV | ⏳ not started |
 | Apple TV | ⏳ not started |
 
@@ -53,6 +54,7 @@ core/                Protocol-agnostic contract (RemoteClient, commands, connect
                      Room + Keystore-encrypted device/credential persistence)
 protocol-samsung/    Samsung Tizen TV — WebSocket JSON API     ✅ implemented
 protocol-firetv/     Fire TV — ADB protocol                    ✅ implemented
+protocol-roku/       Roku TV — External Control Protocol (HTTP) ✅ implemented
 protocol-apple/      Apple TV — Companion protocol             (not yet implemented)
 protocol-androidtv/  Chromecast w/ Google TV — Android TV Remote Protocol v2 (not yet implemented)
 ```
@@ -84,6 +86,14 @@ probably won't work if it's fully asleep/off-network (Samsung's API can only rel
 TVs *off* without Wake-on-LAN, which isn't implemented yet), and the play/pause button sends
 a single "pause" keycode since Samsung remotes have separate physical Play/Pause buttons
 rather than one toggle.
+
+## Testing the Roku protocol
+
+Add the TV with its IP (Settings → Network → About). There's no pairing prompt: if the TV
+answers on port 8060 it connects straight away. If commands are refused, set **Settings →
+System → Advanced system settings → Control by mobile apps → Network access** to *Default*.
+Power uses Roku's toggle key; turning the TV **on** only works if **Settings → System → Power
+→ Fast TV start** is enabled, otherwise the TV is off the network while asleep.
 
 ## Testing the Fire TV protocol
 

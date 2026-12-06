@@ -35,6 +35,7 @@ private fun ProtocolType.label(): String = when (this) {
     ProtocolType.SAMSUNG_TIZEN -> "Samsung TV"
     ProtocolType.FIRE_TV_ADB -> "Fire TV"
     ProtocolType.ANDROID_TV_REMOTE_V2 -> "Chromecast with Google TV"
+    ProtocolType.ROKU_ECP -> "Roku TV"
 }
 
 @OptIn(ExperimentalMaterial3Api::class)

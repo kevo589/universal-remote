@@ -3,6 +3,7 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <!-- usesCleartextTraffic below: Roku ECP and Samsung's ws:// fallback are plain HTTP on the LAN. -->
     <!-- Needed for mDNS device discovery later, and also satisfies Android 14+'s requirement
          that a "connectedDevice" foreground service hold at least one of a specific set of
          permissions (this one qualifies) — see RemoteConnectionService. Keep even before
@@ -19,7 +20,8 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:label="@string/app_name"
         android:theme="@style/Theme.UniversalRemote"
-        android:supportsRtl="true">
+        android:supportsRtl="true"
+        android:usesCleartextTraffic="true">
 
         <activity
             android:name=".MainActivity"

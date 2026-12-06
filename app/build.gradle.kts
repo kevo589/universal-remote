@@ -39,6 +39,7 @@ dependencies {
     implementation(project(":core"))
     implementation(project(":protocol-samsung"))
     implementation(project(":protocol-firetv"))
+    implementation(project(":protocol-roku"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)

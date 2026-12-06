@@ -1,11 +1,12 @@
 package dev.kmedrano.remote.core
 
-/** Which of the four supported streaming platforms a [TvDevice] talks to. */
+/** Which of the supported streaming platforms a [TvDevice] talks to. */
 enum class ProtocolType {
     APPLE_TV,
     SAMSUNG_TIZEN,
     FIRE_TV_ADB,
     ANDROID_TV_REMOTE_V2, // also covers Chromecast with Google TV, which runs Android TV OS
+    ROKU_ECP, // Roku External Control Protocol: plain HTTP on port 8060, no pairing
 }
 
 /**
